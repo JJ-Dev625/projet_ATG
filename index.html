@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATG - Agence Transport Gabon</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bleuVoyage: '#4A7C9D',
+                        bleuFonce: '#2C4C64',
+                        grisClair: '#F4F6F9',
+                        grisCarte: '#EAEFF5',
+                        orSable: '#E09F3E',
+                        texteSombre: '#1E293B',
+                    },
+                    fontFamily: {
+                        serif: ['Georgia', 'serif'],
+                        sans: ['Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="font-sans bg-grisClair text-texteSombre antialiased flex flex-col min-h-screen">
+
+    <!-- HEADER & MENU BURGER -->
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            
+            <!-- Logo & Nom -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-bleuVoyage rounded-xl flex items-center justify-center font-serif font-bold text-white shadow">
+                    ATG
+                </div>
+                <span class="font-serif text-2xl font-bold tracking-wide text-bleuFonce">ATG</span>
+            </div>
+
+            <!-- Navbar Desktop -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-gray-600">
+                <a href="#accueil" class="hover:text-bleuVoyage transition-colors">Accueil</a>
+                <a href="#apropos" class="hover:text-bleuVoyage transition-colors">À propos</a>
+                <a href="#provinces" class="hover:text-bleuVoyage transition-colors">Voyager</a>
+                <a href="#colis" class="hover:text-bleuVoyage transition-colors">Colis</a>
+                <a href="#contacts" class="hover:text-bleuVoyage transition-colors">Contacts</a>
+            </nav>
+
+            <a href="#provinces" class="hidden md:inline-block bg-orSable text-white px-6 py-2.5 rounded-xl font-bold shadow-md hover:opacity-90 transition-all">
+                Réserver
+            </a>
+
+            <!-- Bouton Menu Burger (Mobile) -->
+            <button id="menu-btn" class="md:hidden text-bleuFonce focus:outline-none">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-6 py-4 space-y-4 shadow-lg">
+            <a href="#accueil" class="block text-gray-700 font-medium hover:text-bleuVoyage">Accueil</a>
+            <a href="#apropos" class="block text-gray-700 font-medium hover:text-bleuVoyage">À propos</a>
+            <a href="#provinces" class="block text-gray-700 font-medium hover:text-bleuVoyage">Voyager</a>
+            <a href="#colis" class="block text-gray-700 font-medium hover:text-bleuVoyage">Colis</a>
+            <a href="#contacts" class="block text-gray-700 font-medium hover:text-bleuVoyage">Contacts</a>
+            <a href="#provinces" class="block text-center bg-orSable text-white px-6 py-3 rounded-xl font-bold shadow-md">
+                Réserver un billet
+            </a>
+        </div>
+    </header>
+    <!-- HERO SECTION AVEC DIAPORAMA DE 5 IMAGES -->
+    <section id="accueil" class="relative min-h-[85vh] flex items-center justify-center text-center px-6 overflow-hidden">
+        <!-- Diaporama d'images en arrière-plan -->
+        <div class="absolute inset-0 z-0">
+            <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-100" style="background-image: url('./images/hero-1.jpg');"></div>
+            <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: url('./images/hero-2.jpg');"></div>
+            <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: url('./images/hero-3.jpg');"></div>
+            <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: url('./images/hero-4.jpg');"></div>
+            <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: url('./images/hero-5.jpg');"></div>
+        </div>
+        
+        <!-- Overlay optimisé pour laisser respirer le diaporama -->
+        <div class="absolute inset-0 bg-gradient-to-r from-bleuFonce/50 to-bleuVoyage/40 z-10"></div>
+
+        <div class="relative z-20 max-w-3xl mx-auto space-y-6">
+            <span class="inline-block bg-white/20 backdrop-blur-md border border-white/30 text-white text-sm font-semibold px-4 py-1.5 rounded-full uppercase tracking-wider">
+                Agence Transport Gabon
+            </span>
+            <h1 class="font-serif text-4xl md:text-6xl font-bold text-white leading-tight">
+                Voyagez à travers les <span class="text-orSable">9 provinces</span> en toute liberté
+            </h1>
+            <p class="text-gray-100 text-lg md:text-xl font-sans max-w-2xl mx-auto">
+                Réservez vos tickets de transport terrestre en ligne et payez en toute sécurité par Mobile Money.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 pt-4">
+                <a href="#provinces" class="bg-orSable text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:scale-105 transition-all text-center">
+                    Choisir ma destination
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION À PROPOS -->
+    <section id="apropos" class="py-20 bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <!-- Visuel illustratif -->
+            <div class="relative rounded-3xl overflow-hidden shadow-xl h-80 md:h-[400px]">
+                <img src="./images/bus.jpg" alt="Transport au Gabon" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-8">
+                    <p class="text-white font-serif text-xl font-bold">Reliant Libreville à l'intérieur du pays avec confort et sécurité.</p>
+                </div>
+            </div>
+
+            <!-- Texte explicatif -->
+            <div class="space-y-6">
+                <span class="text-bleuVoyage font-bold tracking-widest uppercase text-sm">À propos d'ATG</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-bleuFonce">
+                    Votre partenaire de confiance sur les routes gabonaises
+                </h2>
+                <p class="text-gray-600 leading-relaxed">
+                    Fondée avec l'ambition de moderniser le secteur du transport interurbain, **ATG (Agence Transport Gabon)** simplifie vos déplacements d'une province à une autre. Que vous voyagiez en *coaster*, en bus climatisé ("guêpe") ou que vous souhaitiez expédier un colis en toute urgence, notre plateforme centralise les meilleures compagnies du territoire.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                    <div class="bg-grisClair p-4 rounded-2xl border border-gray-200">
+                        <i class="fa-solid fa-shield-halved text-bleuVoyage text-2xl mb-2"></i>
+                        <h4 class="font-bold text-bleuFonce">Sécurité Garantie</h4>
+                        <p class="text-xs text-gray-500 mt-1">Compagnies partenaires rigoureusement contrôlées.</p>
+                    </div>
+                    <div class="bg-grisClair p-4 rounded-2xl border border-gray-200">
+                        <i class="fa-solid fa-mobile-screen-button text-orSable text-2xl mb-2"></i>
+                        <h4 class="font-bold text-bleuFonce">Mobile Money</h4>
+                        <p class="text-xs text-gray-500 mt-1">Paiement simple, rapide et sans déplacement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION COLIS -->
+    <section id="colis" class="py-20 bg-grisClair">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-orSable font-bold tracking-widest uppercase text-sm">Service Logistique</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-bleuFonce">
+                    Envoyez vos colis en toute sérénité
+                </h2>
+                <p class="text-gray-500">
+                    Besoin d'expédier un pli ou un colis volumineux vers une autre province ? Profitez de notre réseau de transport rapide.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Étape 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-200 space-y-4">
+                    <div class="w-12 h-12 bg-blue-50 text-bleuVoyage rounded-2xl flex items-center justify-center font-bold text-lg">
+                        1
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-bleuFonce">Déposez en agence</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        Apportez votre colis bien emballé dans l'une de nos agences partenaires à la gare routière. Nos agents pèsent et enregistrent votre envoi.
+                    </p>
+                </div>
+
+                <!-- Étape 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-200 space-y-4">
+                    <div class="w-12 h-12 bg-amber-50 text-orSable rounded-2xl flex items-center justify-center font-bold text-lg">
+                        2
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-bleuFonce">Transport sécurisé</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        Votre colis voyage dans les soutes de nos véhicules interurbains réguliers. Un numéro de suivi vous est attribué pour garder l'esprit tranquille.
+                    </p>
+                </div>
+
+                <!-- Étape 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-200 space-y-4">
+                    <div class="w-12 h-12 bg-blue-50 text-bleuVoyage rounded-2xl flex items-center justify-center font-bold text-lg">
+                        3
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-bleuFonce">Retrait à destination</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        Le destinataire est prévenu par SMS dès l'arrivée du colis à l'agence d'arrivée. Il peut le récupérer sur présentation de sa pièce d'identité.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- SECTION PROVINCES (AVEC NOUVEAU DESIGN DE CARD GRAND FORMAT) -->
+    <section id="provinces" class="py-24 bg-white border-y border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <span class="text-bleuVoyage font-bold tracking-widest uppercase text-sm">Destinations</span>
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-bleuFonce mt-2 mb-4">
+                Où souhaitez-vous aller ?
+            </h2>
+            <p class="text-gray-500 max-w-xl mx-auto mb-12">
+                Utilisez les flèches pour parcourir les 9 provinces du Gabon.
+            </p>
+
+            <!-- Container du Switch -->
+            <div class="flex items-center justify-center gap-4 sm:gap-6 px-2">
+                <!-- Bouton Précédent -->
+                <button id="prev-btn" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-grisCarte text-bleuFonce flex items-center justify-center shadow hover:bg-bleuVoyage hover:text-white transition-all text-xl font-bold cursor-pointer shrink-0 z-10">
+                    &#10094;
+                </button>
+
+                <!-- Carte Province Dynamique (Grand format d'image) -->
+                <a id="province-link" href="agences.html?province=estuaire" class="group bg-white border border-gray-200 rounded-3xl overflow-hidden w-80 shadow-md hover:shadow-2xl hover:border-bleuVoyage transition-all flex flex-col">
+                    <!-- Image en haut sur toute la largeur -->
+                    <div class="h-56 w-full overflow-hidden relative">
+                        <img id="province-img" src="./images/g1.jpg" alt="Province" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <h3 id="province-title" class="absolute bottom-4 left-6 font-serif text-3xl font-bold text-white drop-shadow-md">Estuaire</h3>
+                    </div>
+                    
+                    <!-- Contenu textuel en bas -->
+                    <div class="p-6 text-center space-y-3 bg-white">
+                        <p id="province-desc" class="text-sm text-gray-500">Libreville, Ntoum, Kango...</p>
+                        <span class="inline-block text-sm font-bold text-orSable group-hover:translate-x-1 transition-transform">
+                            Voir les agences &rarr;
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Bouton Suivant -->
+                <button id="next-btn" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-grisCarte text-bleuFonce flex items-center justify-center shadow hover:bg-bleuVoyage hover:text-white transition-all text-xl font-bold cursor-pointer shrink-0 z-10">
+                    &#10095;
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contacts" class="bg-bleuFonce text-white py-12 sm:py-16 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-10 items-start md:items-center">
+            
+            <!-- Infos Marque -->
+            <div class="text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
+                    <div class="w-10 h-10 bg-bleuVoyage rounded-xl flex items-center justify-center font-serif font-bold text-white">
+                        ATG
+                    </div>
+                    <span class="font-serif text-2xl font-bold text-white">ATG</span>
+                </div>
+                <p class="text-gray-300 text-sm max-w-xs mx-auto md:mx-0">
+                    Agence Transport Gabon - La solution simple, rapide et sécurisée pour vos voyages interurbains et l'envoi de colis.
+                </p>
+            </div>
+
+            <!-- Contact & Téléphone -->
+            <div class="space-y-2 text-center md:text-left">
+                <h4 class="font-serif text-lg font-bold text-orSable mb-3">Contactez-nous</h4>
+                <p class="text-sm text-gray-300"><i class="fa-solid fa-phone mr-2"></i> +241 062 00 00 00</p>
+                <p class="text-sm text-gray-300"><i class="fa-solid fa-location-dot mr-2"></i> Libreville, Gabon</p>
+                <p class="text-sm text-gray-300"><i class="fa-solid fa-envelope mr-2"></i> support@atg.ga</p>
+            </div>
+
+            <!-- Réseaux Sociaux -->
+            <div class="text-center md:text-left flex flex-col items-center md:items-start">
+                <h4 class="font-serif text-lg font-bold text-orSable mb-4">Suivez-nous</h4>
+                <div class="flex items-center gap-4">
+                    <!-- WhatsApp -->
+                    <a href="https://whatsapp.com" target="_blank" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-[#25D366] transition-colors text-white">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                    </a>
+                    <!-- Facebook -->
+                    <a href="https://facebook.com" target="_blank" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-[#1877F2] transition-colors text-white">
+                        <i class="fa-brands fa-facebook-f text-lg"></i>
+                    </a>
+                    <!-- TikTok -->
+                    <a href="https://tiktok.com" target="_blank" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-black transition-colors text-white">
+                        <i class="fa-brands fa-tiktok text-lg"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 border-t border-white/10 mt-10 pt-6 text-center text-xs text-gray-400">
+            &copy; 2026 ATG (Agence Transport Gabon). Tous droits réservés.
+        </div>
+    </footer>
+     <!-- SCRIPTS JAVASCRIPT -->
+    <script>
+        // 1. Logique du Menu Burger Mobile
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 2. Diaporama automatique de 5 images pour le Hero
+        const slides = document.querySelectorAll('.hero-slide');
+        let currentSlide = 0;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('opacity-100');
+            slides[currentSlide].classList.add('opacity-0');
+            
+            currentSlide = (currentSlide + 1) % slides.length;
+            
+            slides[currentSlide].classList.remove('opacity-0');
+            slides[currentSlide].classList.add('opacity-100');
+        }
+
+        // Change d'image toutes les 5 secondes
+        setInterval(nextSlide, 5000);
+
+        // 3. Logique du Switch des 9 Provinces
+        const provinces = [
+            { name: "Estuaire", desc: "Libreville, Ntoum, Kango...", img: "./images/g1.jpg", slug: "estuaire" },
+            { name: "Haut-Ogooué", desc: "Franceville, Moanda, Bakoumba...", img: "./images/g2.jpg", slug: "haut-ogooue" },
+            { name: "Moyen-Ogooué", desc: "Lambaréné, Ndjolé...", img: "./images/g3.jpg", slug: "moyen-ogooue" },
+            { name: "Ngounié", desc: "Mouila, Tchibanga, Ndendé...", img: "./images/g4.jpg", slug: "ngounie" },
+            { name: "Nyanga", desc: "Tchibanga, Mayumba...", img: "./images/g5.jpg", slug: "nyanga" },
+            { name: "Ogooué-Ivindo", desc: "Makokou, Booué...", img: "./images/g6.jpg", slug: "ogooue-ivindo" },
+            { name: "Ogooué-Lolo", desc: "Koulamoutou, Lastoursville...", img: "./images/g7.jpg", slug: "ogooue-lolo" },
+            { name: "Ogooué-Maritime", desc: "Port-Gentil, Omboué...", img: "./images/g8.jpg", slug: "ogooue-maritime" },
+            { name: "Woleu-Ntem", desc: "Oyem, Bitam, Mitzic...", img: "./images/g9.jpg", slug: "woleu-ntem" }
+        ];
+
+        let currentIndex = 0;
+
+        const provinceTitle = document.getElementById('province-title');
+        const provinceDesc = document.getElementById('province-desc');
+        const provinceImg = document.getElementById('province-img');
+        const provinceLink = document.getElementById('province-link');
+
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+
+        function updateProvinceCard() {
+            const p = provinces[currentIndex];
+            provinceTitle.textContent = p.name;
+            provinceDesc.textContent = p.desc;
+            provinceImg.src = p.img;
+            provinceLink.href = `agences.html?province=${p.slug}`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % provinces.length;
+            updateProvinceCard();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + provinces.length) % provinces.length;
+            updateProvinceCard();
+        });
+    </script>
+</body>
+</html>

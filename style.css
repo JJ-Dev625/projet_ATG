@@ -1,0 +1,85 @@
+/* --- VARIABLES & CHARTE GRAPHIQUE --- */
+:root {
+    --vert-foret: #003b1f;
+    --terre-cuite: #E8541A;
+    --jaune-soleil: #fbfb29;
+    --bleu-gabon: #3A75C4;
+    
+    --fond-page: #F9F9FB;
+    --fond-carte: #FFFFFF;
+    --texte-principal: #1A1A1A;
+    --texte-secondaire: #666666;
+}
+
+/* --- RESET & BASE --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--fond-page);
+    color: var(--texte-principal);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, .serif-font {
+    font-family: 'Georgia', serif;
+}
+
+/* --- HEADER --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: var(--vert-foret);
+    color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-family: 'Georgia', serif;
+    color: var(--jaune-soleil);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--jaune-soleil);
+}
+
+/* --- BOUTONS --- */
+.btn-primary {
+    background-color: var(--terre-cuite);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+

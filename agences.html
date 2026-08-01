@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATG - Agences et Tourisme par Province</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bleuVoyage: '#4A7C9D',
+                        bleuFonce: '#2C4C64',
+                        grisClair: '#F4F6F9',
+                        orSable: '#E09F3E',
+                        texteSombre: '#1E293B',
+                    },
+                    fontFamily: {
+                        serif: ['Georgia', 'serif'],
+                        sans: ['Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="font-sans bg-grisClair text-texteSombre antialiased min-h-screen flex flex-col">
+
+    <!-- HEADER & MENU BURGER -->
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            
+            <!-- Logo & Nom -->
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="w-10 h-10 bg-bleuVoyage rounded-xl flex items-center justify-center font-serif font-bold text-white shadow">
+                    ATG
+                </a>
+                <a href="index.html" class="font-serif text-2xl font-bold tracking-wide text-bleuFonce">ATG</a>
+            </div>
+
+            <!-- Navbar Desktop -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-gray-600">
+                <a href="index.html" class="hover:text-bleuVoyage transition-colors">Accueil</a>
+                <a href="index.html#apropos" class="hover:text-bleuVoyage transition-colors">À propos</a>
+                <a href="index.html#provinces" class="hover:text-bleuVoyage transition-colors">Voyager</a>
+                <a href="index.html#colis" class="hover:text-bleuVoyage transition-colors">Colis</a>
+                <a href="#contacts" class="hover:text-bleuVoyage transition-colors">Contacts</a>
+            </nav>
+
+            <a href="index.html#provinces" class="hidden md:inline-block bg-gray-100 px-4 py-2 rounded-xl text-bleuFonce font-medium hover:bg-gray-200 transition-all">
+                Changer de province
+            </a>
+
+            <!-- Bouton Menu Burger (Mobile) -->
+            <button id="menu-btn" class="md:hidden text-bleuFonce focus:outline-none">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-6 py-4 space-y-4 shadow-lg">
+            <a href="index.html" class="block text-gray-700 font-medium hover:text-bleuVoyage">Accueil</a>
+            <a href="index.html#apropos" class="block text-gray-700 font-medium hover:text-bleuVoyage">À propos</a>
+            <a href="index.html#provinces" class="block text-gray-700 font-medium hover:text-bleuVoyage">Voyager</a>
+            <a href="index.html#colis" class="block text-gray-700 font-medium hover:text-bleuVoyage">Colis</a>
+            <a href="index.html#contacts" class="block text-gray-700 font-medium hover:text-bleuVoyage">Contacts</a>
+            <a href="index.html#provinces" class="block text-center bg-gray-100 text-bleuFonce px-6 py-3 rounded-xl font-bold">
+                Changer de province
+            </a>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="max-w-5xl mx-auto px-6 py-12 flex-grow w-full space-y-16">
+        
+        <!-- En-tête de la province (Dynamique) -->
+        <div>
+            <span class="text-bleuVoyage font-bold uppercase tracking-wider text-xs">Destination sélectionnée</span>
+            <h1 id="province-name" class="font-serif text-4xl font-bold text-bleuFonce mt-1">Province de l'Estuaire</h1>
+            <p id="province-subtitle" class="text-gray-500 text-base mt-2">Préparez vos valises et découvrez les merveilles de cette région avant de réserver votre voyage.</p>
+        </div>
+
+        <!-- SECTION TOURISME : Endroits emblématiques (Généré dynamiquement) -->
+        <section class="space-y-6">
+            <div class="flex items-center justify-between">
+                <h2 class="font-serif text-2xl font-bold text-bleuFonce">✨ À découvrir en touriste</h2>
+                <span class="text-xs bg-amber-50 text-orSable border border-orSable/30 px-3 py-1 rounded-full font-semibold">Coup de cœur</span>
+            </div>
+            
+            <div id="tourist-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Les cartes touristiques s'injectent automatiquement ici via app.js -->
+            </div>
+        </section>
+
+        <!-- SECTION AGENCES DE TRANSPORT (Généré dynamiquement avec statuts) -->
+        <section class="space-y-6 pt-6 border-t border-gray-200">
+            <div>
+                <h2 class="font-serif text-2xl font-bold text-bleuFonce">🚌 Agences de transport disponibles</h2>
+                <p class="text-gray-500 text-sm mt-1">Choisissez une compagnie pour consulter les horaires détaillés, la disponibilité des places et réserver.</p>
+            </div>
+
+            <div id="agencies-list" class="space-y-4">
+                <!-- Les cartes d'agences et leurs badges de saturation s'injectent automatiquement ici via app.js -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER AVEC FONTAWESOME -->
+    <footer id="contacts" class="bg-bleuFonce text-white py-12 sm:py-16 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-10 items-start md:items-center">
+            
+            <!-- Infos Marque -->
+            <div class="text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
+                    <div class="w-10 h-10 bg-bleuVoyage rounded-xl flex items-center justify-center font-serif font-bold text-white">
+                        ATG
+                    </div>
+                    <span class="font-serif text-2xl font-bold text-white">ATG</span>
+                </div>
+                <p class="text-gray-300 text-sm max-w-xs mx-auto md:mx-0">
+                    Agence Transport Gabon - La solution simple, rapide et sécurisée pour vos voyages interurbains et l'envoi de colis.
+                </p>
+            </div>
+
+            <!-- Contact & Téléphone -->
+            <div class="space-y-2 text-center md:text-left">
+                <h4 class="font-serif text-lg font-bold text-orSable mb-3">Contactez-nous</h4>
+                <p class="text-sm text-gray-300"><i class="fa-solid fa-phone mr-2"></i> +241 062 00 00 00</p>
+                <p class="text-sm text-gray-300"><i class="fa-solid fa-location-dot mr-2"></i> Libreville, Gabon</p>
+                <p class="text-sm text-gray-300"><i class="fa-solid fa-envelope mr-2"></i> support@atg.ga</p>
+            </div>
+
+            <!-- Réseaux Sociaux -->
+            <div class="text-center md:text-left flex flex-col items-center md:items-start">
+                <h4 class="font-serif text-lg font-bold text-orSable mb-4">Suivez-nous</h4>
+                <div class="flex items-center gap-4">
+                    <!-- WhatsApp -->
+                    <a href="https://whatsapp.com" target="_blank" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-[#25D366] transition-colors text-white">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                    </a>
+                    <!-- Facebook -->
+                    <a href="https://facebook.com" target="_blank" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-[#1877F2] transition-colors text-white">
+                        <i class="fa-brands fa-facebook-f text-lg"></i>
+                    </a>
+                    <!-- TikTok -->
+                    <a href="https://tiktok.com" target="_blank" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-black transition-colors text-white">
+                        <i class="fa-brands fa-tiktok text-lg"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 border-t border-white/10 mt-10 pt-6 text-center text-xs text-gray-400">
+            &copy; 2026 ATG (Agence Transport Gabon). Tous droits réservés.
+        </div>
+    </footer>
+
+    <!-- CHARGEMENT DE LA BASE DE DONNÉES CENTRALE (app.js) -->
+    <script src="app.js"></script>
+</body>
+</html>
