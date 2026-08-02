@@ -272,9 +272,9 @@ const provincesDatabase = {
         img: "./images/pni.jpg",
       },
       {
-        title: "Makokou ",
-        desc: "Cité chaleureuse au carrefour de la grande forêt gabonaise.",
-        img: "./images/mk2.jpg",
+        title: "Le Mont Brazza",
+        desc: "Un sommet pittoresque situé dans le parc national de Lopé, s'élevant à une altitude d'environ 500 à 900 mètres et offrant des vues panoramiques sur la forêt et la savane du bassin du Congo.",
+        img: "./images/bz.jpg",
       },
       {
         title: "Les Chutes de Mingouli",
@@ -310,24 +310,24 @@ const provincesDatabase = {
     subtitle: "Entre savanes arborées et collines verdoyantes de Koulamoutou.",
     tourists: [
       {
-        title: "Mont Iboundji",
-        desc: "Point culminant à 1 575 mètres d'altitude.",
-        img: "./images/ib2.jpg",
+        title: "La Bouenguidi",
+        desc: "Vue aérienne.",
+        img: "./images/bwd.jpg",
+      },
+      {
+        title: "Paul KOUYA",
+        desc: "On y forme des cadres et leaders",
+        img: "./images/pky.jpg",
+      },
+      {
+        title: "Notre Dame de la Salette",
+        desc: "Une paroisse catholique historique fondée en 1957 au Gabon, située sur une colline qui domine la ville",
+        img: "./images/ndm.jpg",
       },
       {
         title: "Koulamoutou",
-        desc: "Une ville chaleureuse",
-        img: "./images/kk.jpg",
-      },
-      {
-        title: "Les Grottes de Lastoursville",
-        desc: "Réseau de cavités souterraines d'une richesse archéologique unique.",
-        img: "./images/ogooue-lolo-3.jpg",
-      },
-      {
-        title: "Le Mont Brazza",
-        desc: "Point de vue panoramique incontournable sur la région.",
-        img: "./images/ogooue-lolo-4.jpg",
+        desc: "Point de vue panoramique.",
+        img: "./images/klm.jpg",
       },
     ],
     agencies: [
@@ -359,24 +359,24 @@ const provincesDatabase = {
       "Port-Gentil et la capitale économique ouverte sur le monde pétrolier et lagunaire.",
     tourists: [
       {
-        title: "Les Plages de Mandji",
-        desc: "Étendues de sable fin le long de l'océan à Port-Gentil.",
-        img: "./images/ogooue-maritime-1.jpg",
+        title: "Port-Gentil (POG)",
+        desc: "Située sur la côte ouest du Gabon, Port-Gentil charme par ses plages sauvages, ses mangroves et ses couchers de soleil inoubliables..",
+        img: "./images/pog.jpg",
       },
       {
-        title: "Le Lac Ezanga",
-        desc: "Immense complexe lagunaire riche en poissons et paysages aquatiques.",
-        img: "./images/ogooue-maritime-2.jpg",
+        title: "Cap Lopez",
+        desc: "Paysage paradisiaque avec de magnifiques cocotiers.",
+        img: "./images/clp.jpg",
       },
       {
         title: "Le Phare de Cape Lopez",
-        desc: "Monument historique emblématique marquant l'extrémité occidentale.",
-        img: "./images/ogooue-maritime-3.jpg",
+        desc: "Monument historique emblématique marquant.",
+        img: "./images/fcl.jpg",
       },
       {
         title: "La Réserve de Sette Cama",
         desc: "Paradis de la pêche sportive et des safaris côtiers.",
-        img: "./images/ogooue-maritime-4.jpg",
+        img: "./images/stc.jpg",
       },
     ],
     agencies: [
@@ -408,24 +408,24 @@ const provincesDatabase = {
       "Le grand nord forestier, réputé pour son dynamisme agricole et culturel.",
     tourists: [
       {
-        title: "Le Mont Nts The",
+        title: "Le Mont Koum",
         desc: "Panoramas grandioses sur les plateaux du nord du pays.",
-        img: "./images/woleu-ntem-1.jpg",
+        img: "./images/mt1.jpg",
       },
       {
-        title: "Les Marchés d'Oyem",
-        desc: "Cœurs battants du commerce frontalier et des saveurs locales.",
-        img: "./images/woleu-ntem-2.jpg",
+        title: "La Tribune",
+        desc: "principale place publique et le lieu de cérémonies officielles d'Oyem",
+        img: "./images/tb.jpg",
       },
       {
-        title: "La Forêt d'Eboro",
-        desc: "Immersion profonde dans la canopée septentrionale.",
-        img: "./images/woleu-ntem-3.jpg",
+        title: "Akok barrage",
+        desc: "Un endroit de détente",
+        img: "./images/akok.jpg",
       },
       {
-        title: "La Frontière de Bitam",
-        desc: "Carrefour commercial stratégique de la sous-région.",
-        img: "./images/woleu-ntem-4.jpg",
+        title: "Bitam a ne state",
+        desc: "Ville du nord du Gabon, située sur la route nationale N2, à la frontière avec le Cameroun.",
+        img: "./images/bt.jpg",
       },
     ],
     agencies: [

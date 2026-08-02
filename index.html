@@ -27,6 +27,24 @@
         }
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Ajout de l'animation CSS pour le changement fluide des provinces -->
+    <style>
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
 </head>
 <body class="font-sans bg-grisClair text-texteSombre antialiased flex flex-col min-h-screen">
 
@@ -54,7 +72,6 @@
             <a href="#provinces" class="hidden md:inline-block bg-orSable text-white px-6 py-2.5 rounded-xl font-bold shadow-md hover:opacity-90 transition-all">
                 Réserver
             </a>
-
             <!-- Bouton Menu Burger (Mobile) -->
             <button id="menu-btn" class="md:hidden text-bleuFonce focus:outline-none">
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -75,6 +92,7 @@
             </a>
         </div>
     </header>
+
     <!-- HERO SECTION AVEC DIAPORAMA DE 5 IMAGES -->
     <section id="accueil" class="relative min-h-[85vh] flex items-center justify-center text-center px-6 overflow-hidden">
         <!-- Diaporama d'images en arrière-plan -->
@@ -193,7 +211,7 @@
             </div>
         </div>
     </section>
-<!-- SECTION PROVINCES (AVEC NOUVEAU DESIGN DE CARD GRAND FORMAT) -->
+    <!-- SECTION PROVINCES -->
     <section id="provinces" class="py-24 bg-white border-y border-gray-200">
         <div class="max-w-7xl mx-auto px-6 text-center">
             <span class="text-bleuVoyage font-bold tracking-widest uppercase text-sm">Destinations</span>
@@ -210,9 +228,9 @@
                 <button id="prev-btn" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-grisCarte text-bleuFonce flex items-center justify-center shadow hover:bg-bleuVoyage hover:text-white transition-all text-xl font-bold cursor-pointer shrink-0 z-10">
                     &#10094;
                 </button>
-
+                
                 <!-- Carte Province Dynamique (Grand format d'image) -->
-                <a id="province-link" href="agences.html?province=estuaire" class="group bg-white border border-gray-200 rounded-3xl overflow-hidden w-80 shadow-md hover:shadow-2xl hover:border-bleuVoyage transition-all flex flex-col">
+                <a id="province-link" href="agences.html?province=estuaire" class="group bg-white border border-gray-200 rounded-3xl overflow-hidden w-80 shadow-md hover:shadow-2xl hover:border-bleuVoyage transition-all flex flex-col fade-in">
                     <!-- Image en haut sur toute la largeur -->
                     <div class="h-56 w-full overflow-hidden relative">
                         <img id="province-img" src="./images/g1.jpg" alt="Province" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -286,7 +304,8 @@
             &copy; 2026 ATG (Agence Transport Gabon). Tous droits réservés.
         </div>
     </footer>
-     <!-- SCRIPTS JAVASCRIPT -->
+    
+    <!-- SCRIPTS JAVASCRIPT -->
     <script>
         // 1. Logique du Menu Burger Mobile
         const menuBtn = document.getElementById('menu-btn');
@@ -313,7 +332,7 @@
         // Change d'image toutes les 5 secondes
         setInterval(nextSlide, 5000);
 
-        // 3. Logique du Switch des 9 Provinces
+        // 3. Logique du Switch des 9 Provinces avec animation
         const provinces = [
             { name: "Estuaire", desc: "Libreville, Ntoum, Kango...", img: "./images/g1.jpg", slug: "estuaire" },
             { name: "Haut-Ogooué", desc: "Franceville, Moanda, Bakoumba...", img: "./images/g2.jpg", slug: "haut-ogooue" },
@@ -337,11 +356,21 @@
         const prevBtn = document.getElementById('prev-btn');
 
         function updateProvinceCard() {
+            // Retire la classe pour réinitialiser l'animation
+            provinceLink.classList.remove('fade-in');
+            
+            // Force le navigateur à recalculer l'affichage (reflow)
+            void provinceLink.offsetWidth;
+            
+            // Mise à jour des données
             const p = provinces[currentIndex];
             provinceTitle.textContent = p.name;
             provinceDesc.textContent = p.desc;
             provinceImg.src = p.img;
             provinceLink.href = `agences.html?province=${p.slug}`;
+            
+            // Réapplique la classe pour lancer l'animation
+            provinceLink.classList.add('fade-in');
         }
 
         nextBtn.addEventListener('click', () => {
